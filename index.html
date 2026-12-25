@@ -299,14 +299,30 @@ footer hr {
     padding:10px 8px;
   }
 
-  .identity img {height:65px;}
-  .identity .university-logo {height:58px;}
-  .identity-text h1 {font-size:21px;}
-  .identity-text p {font-size:12px;}
-  .identity-text small {font-size:10px;}
-  .hero {padding:55px 18px;}
-  .hero p {font-size:15px;}
-  .section {padding:40px 14px;}
+.page {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+nav a.active {
+  background: #e9b832;
+  color: #08265c;
+
 }
 </style>
 </head>
