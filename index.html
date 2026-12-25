@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08265c">
-<meta name="description" content="BESA Membership Registration Portal - Ambo University">
+<meta name="description" content="BESA Membership Portal - Ambo University">
 <title>BESA Membership | Ambo University</title>
 
 <style>
@@ -21,57 +21,54 @@
   --border:#dce3ef;
 }
 
-* {box-sizing:border-box;}
-
-html {scroll-behavior:smooth;}
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
+  font-family:Arial,Helvetica,sans-serif;
   background:var(--paper);
   color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
 }
 
-button,input,select {font:inherit;}
+button,input,select {
+  font:inherit;
+}
 
-.identity {
-  display:grid;
-  grid-template-columns:110px 1fr 150px;
-  align-items:center;
-  gap:14px;
-  padding:14px max(4%,16px);
+header {
   background:white;
+  padding:15px;
+  text-align:center;
   border-bottom:4px solid var(--gold);
 }
 
-.identity img {
-  width:100%;
-  height:100px;
+.logo {
+  width:145px;
+  height:145px;
   object-fit:contain;
+  display:block;
+  margin:auto;
 }
 
-.identity .university-logo {height:85px;}
-
-.identity-text {text-align:center;}
-
-.identity-text h1 {
-  margin:0;
+header h1 {
   color:var(--navy);
   font-family:Georgia,serif;
-  font-size:30px;
+  font-size:36px;
+  margin:5px 0;
 }
 
-.identity-text p {
-  margin:5px 0 0;
+header .slogan {
   color:var(--green);
-  font-weight:700;
+  font-weight:bold;
   font-style:italic;
+  font-size:19px;
 }
 
-.identity-text small {
+header small {
   display:block;
   color:var(--muted);
-  margin-top:5px;
+  margin-top:7px;
 }
 
 nav {
@@ -79,152 +76,101 @@ nav {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:8px;
-  padding:12px;
+  gap:5px;
+  padding:10px;
 }
 
-nav a {
+nav button {
+  border:0;
   color:white;
-  text-decoration:none;
-  font-weight:700;
-  padding:10px 13px;
-  border-radius:6px;
+  background:transparent;
+  padding:12px 15px;
+  font-weight:bold;
+  border-radius:7px;
+  cursor:pointer;
 }
 
-nav a:hover {
-  background:#ffffff1c;
+nav button:hover,
+nav button.active {
+  background:#ffffff20;
   color:var(--gold);
+}
+
+.page {
+  display:none;
+  min-height:65vh;
+  animation:fade .3s ease;
+}
+
+.page.active {
+  display:block;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(8px);}
+  to {opacity:1; transform:translateY(0);}
 }
 
 .hero {
+  background:linear-gradient(125deg,#08265c,#1c5797);
   color:white;
   text-align:center;
-  padding:72px 18px;
-  background:linear-gradient(125deg,#08265c,#1c5797);
+  padding:85px 20px;
 }
 
 .hero h2 {
-  font-size:clamp(29px,5vw,46px);
-  margin:0 0 14px;
+  font-size:clamp(30px,5vw,48px);
+  margin:0 0 18px;
 }
 
 .hero p {
-  max-width:720px;
+  max-width:750px;
   margin:auto;
-  line-height:1.75;
-  font-size:17px;
+  font-size:18px;
+  line-height:1.8;
 }
 
-.slogan {
+.hero .slogan {
   color:var(--gold);
-  font:italic 700 24px Georgia,serif;
-  margin-top:18px;
+  font:bold italic 30px Georgia,serif;
+  margin-top:25px;
 }
-
-.button {
-  border:0;
-  display:inline-block;
-  cursor:pointer;
-  border-radius:7px;
-  padding:12px 18px;
-  background:var(--gold);
-  color:var(--navy);
-  font-weight:700;
-  text-decoration:none;
-}
-
-.button:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.hero .button {margin-top:25px;}
 
 .section {
   max-width:1100px;
   margin:auto;
-  padding:52px 18px;
+  padding:55px 18px;
 }
 
 .section h2 {
-  text-align:center;
   color:var(--navy);
-  margin:0 0 14px;
-  font-size:29px;
+  text-align:center;
+  font-size:30px;
+  margin-top:0;
 }
 
 .intro {
+  max-width:780px;
+  margin:0 auto 30px;
   text-align:center;
-  max-width:760px;
-  margin:auto;
-  line-height:1.8;
-  color:#43516a;
-}
-
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-  margin-top:28px;
-}
-
-.feature,.panel {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:22px;
-  box-shadow:0 5px 18px #122b5010;
-}
-
-.feature h3 {
-  color:var(--green);
-  margin:0 0 10px;
-}
-
-.feature p {
-  margin:0;
-  line-height:1.65;
   color:#536078;
+  line-height:1.8;
 }
 
-.portal-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:20px;
-  margin-top:25px;
-}
-
-.panel h3 {
+.button {
+  display:inline-block;
+  background:var(--gold);
   color:var(--navy);
-  margin:0 0 16px;
-}
-
-.field {margin:12px 0;}
-
-.field label {
-  display:block;
-  font-size:14px;
-  font-weight:700;
-  margin-bottom:6px;
-}
-
-.field input,.field select {
-  width:100%;
-  padding:12px;
-  border:1px solid #cbd5e3;
+  border:0;
   border-radius:7px;
-  background:white;
-  color:var(--ink);
+  padding:13px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
 }
 
-.field input:focus,.field select:focus {
-  outline:2px solid #9bb8e7;
-  border-color:var(--blue);
-}
-
-.panel .button {
-  width:100%;
-  margin-top:8px;
+.button:hover {
+  opacity:.9;
 }
 
 .secondary {
@@ -232,9 +178,78 @@ nav a:hover {
   color:white;
 }
 
+.hero .button {
+  margin-top:25px;
+  font-size:17px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-top:25px;
+}
+
+.card,.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:24px;
+  box-shadow:0 5px 18px #122b5010;
+}
+
+.card h3,.panel h3 {
+  color:var(--navy);
+  margin-top:0;
+}
+
+.card p {
+  color:#536078;
+  line-height:1.7;
+}
+
+.card h3 {
+  color:var(--green);
+}
+
+.portal-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.field {
+  margin:14px 0;
+}
+
+.field label {
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.field input,
+.field select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e3;
+  border-radius:7px;
+  background:white;
+}
+
+.field input:focus,
+.field select:focus {
+  outline:2px solid #9bb8e7;
+}
+
+.panel .button {
+  width:100%;
+  margin-top:10px;
+}
+
 .message {
   min-height:22px;
-  margin-top:10px;
   font-size:14px;
   line-height:1.5;
   overflow-wrap:anywhere;
@@ -242,433 +257,502 @@ nav a:hover {
 
 .success {color:#087b36;}
 .error {color:#b42318;}
-.hidden {display:none!important;}
 
-.dashboard {margin-top:20px;}
+.hidden {
+  display:none!important;
+}
 
 .profile-line {
-  padding:9px 0;
+  padding:12px 0;
   border-bottom:1px solid var(--border);
   overflow-wrap:anywhere;
 }
 
+.dashboard {
+  margin-top:25px;
+}
+
 .developer-card {
-  max-width:750px;
+  max-width:650px;
   margin:25px auto;
   text-align:center;
 }
 
-.developer-name {
-  color:var(--navy);
-  font-family:Georgia,serif;
-  font-size:28px;
-  margin:5px 0;
+.developer-icon {
+  width:100px;
+  height:100px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--navy);
+  color:var(--gold);
+  font-size:38px;
+  font-weight:bold;
 }
 
-.developer-role {
-  color:var(--green);
-  font-weight:bold;
+.developer-card h3 {
+  color:var(--navy);
+  font-size:25px;
 }
 
 .developer-card p {
   line-height:1.8;
-  color:#43516a;
+  color:#536078;
 }
 
 footer {
-  text-align:center;
   background:var(--navy);
   color:white;
-  padding:28px 16px;
-  line-height:1.8;
+  text-align:center;
+  padding:28px 15px;
+  line-height:1.9;
 }
 
-footer strong {color:var(--gold);}
-
-footer hr {
-  border:0;
-  border-top:1px solid #ffffff55;
-  max-width:500px;
-  margin:18px auto;
+footer strong {
+  color:var(--gold);
 }
 
 @media(max-width:600px) {
-  .identity {
-    grid-template-columns:66px 1fr 82px;
-    gap:7px;
-    padding:10px 8px;
+  .logo {
+    width:115px;
+    height:115px;
   }
 
-.page {
-  display: none;
-  animation: fadeIn 0.4s ease;
-}
-
-.page.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+  header h1 {
+    font-size:29px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  nav {
+    gap:3px;
   }
-}
 
-nav a.active {
-  background: #e9b832;
-  color: #08265c;
+  nav button {
+    padding:11px 10px;
+    font-size:13px;
+  }
 
+  .hero {
+    padding:60px 18px;
+  }
+
+  .hero p {
+    font-size:15px;
+  }
+
+  .hero .slogan {
+    font-size:25px;
+  }
+
+  .section {
+    padding:40px 14px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- BESA AND AMBO UNIVERSITY LOGOS -->
-<header class="identity">
-
-  <img src="besa-logo.png" alt="BESA Logo">
-
-  <div class="identity-text">
-    <h1>BESA</h1>
-    <p>Learn, Lead, Grow.</p>
-    <small>
-      Business and Economics Students' Association<br>
-      Ambo University
-    </small>
-  </div>
-
+<!-- BESA IDENTITY -->
+<header>
   <img
-    class="university-logo"
-    src="ambo-logo.jpg"
-    alt="Ambo University Logo"
+    class="logo"
+    src="besa-logo.jpg"
+    alt="BESA Logo"
   >
 
+  <h1>BESA</h1>
+
+  <div class="slogan">Learn, Lead, Grow.</div>
+
+  <small>
+    Business and Economics Students' Association<br>
+    Ambo University
+  </small>
 </header>
 
 <!-- NAVIGATION -->
 <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About BESA</a>
-  <a href="#membership">Membership</a>
-  <a href="#developer">Developer</a>
-  <a href="#contact">Contact</a>
+  <button class="active" data-page="home">Home</button>
+  <button data-page="about">About BESA</button>
+  <button data-page="membership">Membership</button>
+  <button data-page="developer">Developer</button>
+  <button data-page="contact">Contact</button>
 </nav>
 
 <main>
 
-<!-- HOME -->
-<section class="hero" id="home">
+<!-- HOME PAGE -->
+<section class="page active" id="home">
 
-  <h2>Welcome to BESA Membership</h2>
+  <div class="hero">
+    <h2>Welcome to BESA Membership</h2>
 
-  <p>
-    Join the Business and Economics Students' Association
-    at Ambo University. Connect with fellow students,
-    participate in association activities, and develop
-    your academic and professional skills.
-  </p>
+    <p>
+      Join the Business and Economics Students'
+      Association at Ambo University. Connect with
+      fellow students, participate in association
+      activities, and develop your academic and
+      professional skills.
+    </p>
 
-  <div class="slogan">Learn, Lead, Grow.</div>
+    <div class="slogan">Learn, Lead, Grow.</div>
 
-  <a class="button" href="#membership">
-    Register or Sign In
-  </a>
-
-</section>
-
-<!-- ABOUT BESA -->
-<section class="section" id="about">
-
-  <h2>About BESA</h2>
-
-  <p class="intro">
-    BESA is the Business and Economics Students' Association
-    of Ambo University. This membership portal is designed
-    to help eligible students register and access their
-    membership information.
-  </p>
-
-  <div class="feature-grid">
-
-    <article class="feature">
-      <h3>Connect</h3>
-      <p>
-        Build connections with Business and Economics students.
-      </p>
-    </article>
-
-    <article class="feature">
-      <h3>Learn</h3>
-      <p>
-        Support learning, knowledge sharing, and student development.
-      </p>
-    </article>
-
-    <article class="feature">
-      <h3>Grow</h3>
-      <p>
-        Take part in opportunities that support leadership and growth.
-      </p>
-    </article>
-
-  </div>
-</section>
-
-<!-- MEMBERSHIP PORTAL -->
-<section class="section" id="membership">
-
-  <h2>Membership Portal</h2>
-
-  <p class="intro">
-    Create your member account or sign in to view your membership profile.
-  </p>
-
-  <div class="portal-grid">
-
-    <!-- REGISTRATION -->
-    <form class="panel" id="registerForm">
-
-      <h3>New Member Registration</h3>
-
-      <div class="field">
-        <label for="fullName">Full name</label>
-        <input
-          id="fullName"
-          type="text"
-          autocomplete="name"
-          required
-          maxlength="100"
-        >
-      </div>
-
-      <div class="field">
-        <label for="studentId">Student ID (optional)</label>
-        <input id="studentId" type="text" maxlength="40">
-      </div>
-
-      <div class="field">
-        <label for="department">Department</label>
-        <input
-          id="department"
-          type="text"
-          required
-          maxlength="100"
-          placeholder="e.g. Management"
-        >
-      </div>
-
-      <div class="field">
-        <label for="year">Year of study</label>
-        <select id="year" required>
-          <option value="">Select year</option>
-          <option>1st Year</option>
-          <option>2nd Year</option>
-          <option>3rd Year</option>
-          <option>4th Year</option>
-          <option>5th Year</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="registerEmail">Email address</label>
-        <input
-          id="registerEmail"
-          type="email"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="registerPassword">
-          Password (at least 6 characters)
-        </label>
-        <input
-          id="registerPassword"
-          type="password"
-          autocomplete="new-password"
-          minlength="6"
-          required
-        >
-      </div>
-
-      <button class="button" type="submit" id="registerButton">
-        Create Member Account
-      </button>
-
-      <p class="message" id="registerMessage" aria-live="polite"></p>
-
-    </form>
-
-    <!-- LOGIN -->
-    <form class="panel" id="loginForm">
-
-      <h3>Member Login</h3>
-
-      <div class="field">
-        <label for="loginEmail">Email address</label>
-        <input
-          id="loginEmail"
-          type="email"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="loginPassword">Password</label>
-        <input
-          id="loginPassword"
-          type="password"
-          autocomplete="current-password"
-          required
-        >
-      </div>
-
-      <button class="button secondary" type="submit" id="loginButton">
-        Sign In
-      </button>
-
-      <p class="message" id="loginMessage" aria-live="polite"></p>
-
-    </form>
-
-  </div>
-
-  <!-- MEMBER DASHBOARD -->
-  <section class="panel dashboard hidden" id="dashboard">
-
-    <h3>My Membership Profile</h3>
-
-    <div class="profile-line">
-      <strong>Name:</strong>
-      <span id="profileName"></span>
-    </div>
-
-    <div class="profile-line">
-      <strong>Email:</strong>
-      <span id="profileEmail"></span>
-    </div>
-
-    <div class="profile-line">
-      <strong>Student ID:</strong>
-      <span id="profileStudentId"></span>
-    </div>
-
-    <div class="profile-line">
-      <strong>Department:</strong>
-      <span id="profileDepartment"></span>
-    </div>
-
-    <div class="profile-line">
-      <strong>Year:</strong>
-      <span id="profileYear"></span>
-    </div>
-
-    <div class="profile-line">
-      <strong>Membership role:</strong>
-      <span id="profileRole">Member</span>
-    </div>
-
-    <button class="button secondary" id="logoutButton" type="button">
-      Sign Out
+    <button class="button" onclick="showPage('membership')">
+      Register or Sign In
     </button>
+  </div>
 
-    <p class="message" id="dashboardMessage" aria-live="polite"></p>
+  <div class="section">
+    <h2>Why Join BESA?</h2>
 
-  </section>
+    <p class="intro">
+      Become part of a student community that supports
+      learning, leadership, cooperation and personal growth.
+    </p>
 
+    <div class="grid">
+
+      <div class="card">
+        <h3>Connect</h3>
+        <p>
+          Build connections with Business and Economics students.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Learn</h3>
+        <p>
+          Support knowledge sharing, learning and academic development.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Grow</h3>
+        <p>
+          Develop leadership, teamwork and professional skills.
+        </p>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<!-- ABOUT DEVELOPER -->
-<section class="section" id="developer">
+<!-- ABOUT PAGE -->
+<section class="page" id="about">
 
-  <h2>About the Developer</h2>
+  <div class="section">
 
-  <div class="panel developer-card">
+    <h2>About BESA</h2>
 
-    <h3 class="developer-name">Bonney Bedada</h3>
-
-    <p class="developer-role">
-      Management Student | Web Developer
+    <p class="intro">
+      BESA stands for Business and Economics Students'
+      Association at Ambo University.
     </p>
 
-    <p>
-      Bonney Bedada is a Management student at Ambo University
-      and a web developer interested in technology, innovation,
-      and digital solutions.
-    </p>
+    <div class="card">
+      <h3>Our Association</h3>
 
-    <p>
-      He developed this BESA Membership Registration Website
-      to support digital membership registration and improve
-      access to membership information for the Business and
-      Economics Students' Association.
-    </p>
+      <p>
+        BESA is a student association intended to bring
+        Business and Economics students together and
+        encourage academic development, cooperation,
+        leadership and professional growth.
+      </p>
 
-    <p>
-      His interest is in combining management knowledge
-      with technology to create useful digital solutions.
-    </p>
+      <h3>Our Vision</h3>
 
-    <div class="slogan" style="color:#16843d;">
-      Learn, Lead, Grow.
+      <p>
+        To contribute to the development of knowledgeable,
+        responsible and capable Business and Economics students.
+      </p>
+
+      <h3>Our Mission</h3>
+
+      <p>
+        To encourage student participation, knowledge sharing,
+        teamwork and leadership development through association
+        activities.
+      </p>
+
+      <h3>Our Values</h3>
+
+      <p>
+        Learning, leadership, integrity, cooperation,
+        responsibility and excellence.
+      </p>
     </div>
 
   </div>
-
 </section>
 
-<!-- CONTACT -->
-<section class="section" id="contact">
+<!-- MEMBERSHIP PAGE -->
+<section class="page" id="membership">
 
-  <h2>Contact BESA</h2>
+  <div class="section">
 
-  <p class="intro">
-    Business and Economics Students' Association,
-    Ambo University.
-  </p>
+    <h2>Membership Portal</h2>
 
+    <p class="intro">
+      Register for a BESA member account or sign in
+      to view your membership profile.
+    </p>
+
+    <div class="portal-grid">
+
+      <!-- REGISTRATION -->
+      <form class="panel" id="registerForm">
+
+        <h3>New Member Registration</h3>
+
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            maxlength="100"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="studentId">Student ID (Optional)</label>
+          <input
+            id="studentId"
+            type="text"
+            maxlength="40"
+          >
+        </div>
+
+        <div class="field">
+          <label for="department">Department</label>
+          <input
+            id="department"
+            type="text"
+            placeholder="e.g. Management"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="year">Year of Study</label>
+          <select id="year" required>
+            <option value="">Select year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+            <option>5th Year</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="registerEmail">Email Address</label>
+          <input
+            id="registerEmail"
+            type="email"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="registerPassword">Password (Minimum 6 Characters)</label>
+          <input
+            id="registerPassword"
+            type="password"
+            minlength="6"
+            autocomplete="new-password"
+            required
+          >
+        </div>
+
+        <button
+          class="button"
+          type="submit"
+          id="registerButton"
+        >
+          Create Member Account
+        </button>
+
+        <p class="message" id="registerMessage" aria-live="polite"></p>
+
+      </form>
+
+      <!-- LOGIN -->
+      <form class="panel" id="loginForm">
+
+        <h3>Member Login</h3>
+
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input
+            id="loginEmail"
+            type="email"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button
+          class="button secondary"
+          type="submit"
+          id="loginButton"
+        >
+          Sign In
+        </button>
+
+        <p class="message" id="loginMessage" aria-live="polite"></p>
+
+      </form>
+
+    </div>
+
+    <!-- MEMBER DASHBOARD -->
+    <div class="panel dashboard hidden" id="dashboard">
+
+      <h3>My Membership Profile</h3>
+
+      <div class="profile-line">
+        <strong>Name:</strong>
+        <span id="profileName"></span>
+      </div>
+
+      <div class="profile-line">
+        <strong>Email:</strong>
+        <span id="profileEmail"></span>
+      </div>
+
+      <div class="profile-line">
+        <strong>Student ID:</strong>
+        <span id="profileStudentId"></span>
+      </div>
+
+      <div class="profile-line">
+        <strong>Department:</strong>
+        <span id="profileDepartment"></span>
+      </div>
+
+      <div class="profile-line">
+        <strong>Year:</strong>
+        <span id="profileYear"></span>
+      </div>
+
+      <div class="profile-line">
+        <strong>Membership Role:</strong>
+        <span>Member</span>
+      </div>
+
+      <button
+        class="button secondary"
+        id="logoutButton"
+        type="button"
+      >
+        Sign Out
+      </button>
+
+      <p class="message" id="dashboardMessage"></p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- DEVELOPER PAGE -->
+<section class="page" id="developer">
+
+  <div class="section">
+
+    <h2>About the Developer</h2>
+
+    <div class="card developer-card">
+
+      <div class="developer-icon">BB</div>
+
+      <h3>Bonney Bedada</h3>
+
+      <p>
+        <strong>Management Student | Web Developer</strong>
+      </p>
+
+      <p>
+        Bonney Bedada is a Management student at Ambo University
+        with an interest in technology, website development
+        and digital solutions.
+      </p>
+
+      <p>
+        He developed this BESA Membership Portal to support
+        online student membership registration and provide
+        a digital platform for the Business and Economics
+        Students' Association.
+      </p>
+
+      <p>
+        His interests include web development, software
+        engineering, technology and educational innovation.
+      </p>
+
+      <div class="slogan">Learn, Lead, Grow.</div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT PAGE -->
+<section class="page" id="contact">
+
+  <div class="section">
+
+    <h2>Contact BESA</h2>
+
+    <div class="card">
+      <h3>Business and Economics Students' Association</h3>
+
+      <p>
+        Ambo University
+      </p>
+
+      <p>
+        For membership information and association-related
+        inquiries, please contact the BESA association
+        representatives.
+      </p>
+
+      <p>
+        <strong>Website:</strong> BESA Membership Portal
+      </p>
+    </div>
+
+  </div>
 </section>
 
 </main>
 
-<!-- FOOTER AND COPYRIGHT -->
+<!-- FOOTER -->
 <footer>
+  <strong>BESA · AMBO UNIVERSITY</strong><br>
+  Learn, Lead, Grow.<br>
 
-  <strong>BESA · AMBO UNIVERSITY</strong>
+  Developed by <strong>Bonney Bedada</strong><br>
 
-  <br>
-
-  Business and Economics Students' Association
-
-  <br>
-
-  <strong>Learn, Lead, Grow.</strong>
-
-  <hr>
-
-  <p>
-    © 2026 BESA – Ambo University.
-    All Rights Reserved.
-  </p>
-
-  <p>
-    Website Designed and Developed by
-    <strong>Bonney Bedada</strong>
-  </p>
-
-  <p>
-    Management Student | Web Developer
-  </p>
-
+  © <span id="copyrightYear">2026</span>
+  BESA. All Rights Reserved.
 </footer>
 
 <!-- FIREBASE LIBRARIES -->
@@ -678,11 +762,11 @@ nav a.active {
 
 <script>
 
-// ====================================
-// FIREBASE CONFIGURATION
-// Replace these values with your own
-// Firebase Web App configuration.
-// ====================================
+// ========================================
+// 1. FIREBASE CONFIGURATION
+// ========================================
+
+// Replace these example values with your Firebase Web App config.
 
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_API_KEY",
@@ -693,112 +777,113 @@ const firebaseConfig = {
   appId: "PASTE_YOUR_APP_ID"
 };
 
-// ====================================
-// HTML ELEMENTS
-// ====================================
+let auth = null;
+let db = null;
 
-const registerForm = document.getElementById("registerForm");
-const loginForm = document.getElementById("loginForm");
+function firebaseReady() {
+  return firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY" &&
+         firebaseConfig.projectId !== "PASTE_YOUR_PROJECT_ID";
+}
 
-const registerMessage = document.getElementById("registerMessage");
-const loginMessage = document.getElementById("loginMessage");
+if (firebaseReady()) {
+  try {
+    firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+  } catch (error) {
+    console.error("Firebase initialization error:", error);
+  }
+}
 
-const dashboard = document.getElementById("dashboard");
+// ========================================
+// 2. PAGE NAVIGATION
+// ========================================
 
-// ====================================
-// MESSAGE FUNCTION
-// ====================================
+function showPage(pageId) {
+
+  document.querySelectorAll(".page").forEach(function(page) {
+    page.classList.remove("active");
+  });
+
+  document.querySelectorAll("nav button").forEach(function(button) {
+    button.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
+
+  const selectedButton = document.querySelector(
+    'nav button[data-page="' + pageId + '"]'
+  );
+
+  if (selectedButton) {
+    selectedButton.classList.add("active");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+document.querySelectorAll("nav button").forEach(function(button) {
+  button.addEventListener("click", function() {
+    showPage(button.dataset.page);
+  });
+});
+
+// ========================================
+// 3. MESSAGE FUNCTION
+// ========================================
 
 function showMessage(element, message, type) {
   element.textContent = message;
   element.className = "message " + (type || "");
 }
 
-// ====================================
-// FIREBASE INITIALIZATION
-// ====================================
+// ========================================
+// 4. REGISTRATION
+// ========================================
 
-function firebaseReady() {
-  return firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY" &&
-         firebaseConfig.projectId !== "PASTE_YOUR_PROJECT_ID" &&
-         firebaseConfig.appId !== "PASTE_YOUR_APP_ID";
-}
-
-let auth = null;
-let db = null;
-
-if (firebaseReady()) {
-
-  try {
-    firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-    db = firebase.firestore();
-  } catch (error) {
-    console.error(error);
-  }
-
-}
-
-if (!auth || !db) {
-
-  showMessage(
-    registerMessage,
-    "Firebase configuration is not complete. Please configure Firebase first.",
-    "error"
-  );
-
-  showMessage(
-    loginMessage,
-    "Firebase configuration is not complete. Please configure Firebase first.",
-    "error"
-  );
-
-}
-
-// ====================================
-// MEMBER REGISTRATION
-// ====================================
+const registerForm = document.getElementById("registerForm");
 
 registerForm.addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
+  const message = document.getElementById("registerMessage");
+  const button = document.getElementById("registerButton");
+
   if (!auth || !db) {
     showMessage(
-      registerMessage,
-      "Please configure Firebase first.",
+      message,
+      "Firebase configuration is not complete.",
       "error"
     );
     return;
   }
 
-  const button = document.getElementById("registerButton");
+  const fullName = document.getElementById("fullName").value.trim();
+  const studentId = document.getElementById("studentId").value.trim();
+  const department = document.getElementById("department").value.trim();
+  const year = document.getElementById("year").value;
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
   button.disabled = true;
+  showMessage(message, "Creating your account...", "");
 
-  showMessage(registerMessage, "Creating your account...", "");
-
-  const fullName =
-    document.getElementById("fullName").value.trim();
-
-  const studentId =
-    document.getElementById("studentId").value.trim();
-
-  const department =
-    document.getElementById("department").value.trim();
-
-  const year =
-    document.getElementById("year").value;
-
-  const email =
-    document.getElementById("registerEmail").value.trim();
-
-  const password =
-    document.getElementById("registerPassword").value;
+  let credential = null;
 
   try {
 
-    const credential =
-      await auth.createUserWithEmailAndPassword(email, password);
+    credential = await auth.createUserWithEmailAndPassword(
+      email,
+      password
+    );
 
     const uid = credential.user.uid;
 
@@ -815,66 +900,76 @@ registerForm.addEventListener("submit", async function(event) {
     });
 
     showMessage(
-      registerMessage,
-      "Registration successful. Your member profile is ready.",
+      message,
+      "Registration successful! Your member profile has been created.",
       "success"
     );
 
     registerForm.reset();
 
+    showPage("membership");
+
   } catch (error) {
 
-    showMessage(registerMessage, error.message, "error");
+    // If profile creation fails after account creation,
+    // do not silently leave the user unaware.
+    if (credential && credential.user) {
+      showMessage(
+        message,
+        "Your login account was created, but your member profile could not be saved. Please contact the administrator. " + error.message,
+        "error"
+      );
+    } else {
+      showMessage(message, error.message, "error");
+    }
 
   } finally {
-
     button.disabled = false;
-
   }
 
 });
 
-// ====================================
-// MEMBER LOGIN
-// ====================================
+// ========================================
+// 5. MEMBER LOGIN
+// ========================================
+
+const loginForm = document.getElementById("loginForm");
 
 loginForm.addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
+  const message = document.getElementById("loginMessage");
+  const button = document.getElementById("loginButton");
+
   if (!auth || !db) {
     showMessage(
-      loginMessage,
-      "Please configure Firebase first.",
+      message,
+      "Firebase configuration is not complete.",
       "error"
     );
     return;
   }
 
-  const button = document.getElementById("loginButton");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
   button.disabled = true;
-
-  showMessage(loginMessage, "Signing in...", "");
-
-  const email =
-    document.getElementById("loginEmail").value.trim();
-
-  const password =
-    document.getElementById("loginPassword").value;
+  showMessage(message, "Signing in...", "");
 
   try {
 
     await auth.signInWithEmailAndPassword(email, password);
 
     showMessage(
-      loginMessage,
+      message,
       "Signed in successfully.",
       "success"
     );
 
   } catch (error) {
 
-    showMessage(loginMessage, error.message, "error");
+    showMessage(message, error.message, "error");
 
   } finally {
 
@@ -884,11 +979,13 @@ loginForm.addEventListener("submit", async function(event) {
 
 });
 
-// ====================================
-// MEMBER PROFILE
-// ====================================
+// ========================================
+// 6. MEMBER PROFILE
+// ========================================
 
 async function showProfile(user) {
+
+  const dashboard = document.getElementById("dashboard");
 
   if (!user || !db) {
     dashboard.classList.add("hidden");
@@ -897,20 +994,22 @@ async function showProfile(user) {
 
   try {
 
-    const snapshot =
-      await db.collection("members").doc(user.uid).get();
+    const snapshot = await db
+      .collection("members")
+      .doc(user.uid)
+      .get();
 
     if (!snapshot.exists) {
 
+      dashboard.classList.remove("hidden");
+
       showMessage(
         document.getElementById("dashboardMessage"),
-        "Your account exists, but no member profile was found. Please contact the BESA administrator.",
+        "No member profile was found. Please contact the BESA administrator.",
         "error"
       );
 
-      dashboard.classList.remove("hidden");
       return;
-
     }
 
     const data = snapshot.data();
@@ -930,16 +1029,57 @@ async function showProfile(user) {
     document.getElementById("profileYear").textContent =
       data.year || "—";
 
-    document.getElementById("profileRole").textContent =
-      "Member";
+    dashboard.classList.remove("hidden");
 
     showMessage(
       document.getElementById("dashboardMessage"),
-      "",
-      ""
+      "Your membership profile is loaded.",
+      "success"
     );
 
+  } catch (error) {
+
     dashboard.classList.remove("hidden");
+
+    showMessage(
+      document.getElementById("dashboardMessage"),
+      error.message,
+      "error"
+    );
+
+  }
+}
+
+// ========================================
+// 7. AUTHENTICATION STATE
+// ========================================
+
+if (auth) {
+  auth.onAuthStateChanged(function(user) {
+    showProfile(user);
+  });
+}
+
+// ========================================
+// 8. LOGOUT
+// ========================================
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+
+  if (!auth) return;
+
+  try {
+
+    await auth.signOut();
+
+    document.getElementById("dashboard").classList.add("hidden");
+
+    showMessage(
+      document.getElementById("loginMessage"),
+      "You have signed out successfully.",
+      "success"
+    );
 
   } catch (error) {
 
@@ -949,54 +1089,16 @@ async function showProfile(user) {
       "error"
     );
 
-    dashboard.classList.remove("hidden");
-
-  }
-
-}
-
-// ====================================
-// CHECK AUTHENTICATION STATUS
-// ====================================
-
-if (auth) {
-
-  auth.onAuthStateChanged(function(user) {
-    showProfile(user);
-  });
-
-}
-
-// ====================================
-// MEMBER LOGOUT
-// ====================================
-
-document.getElementById("logoutButton")
-.addEventListener("click", async function() {
-
-  if (auth) {
-
-    try {
-
-      await auth.signOut();
-
-      dashboard.classList.add("hidden");
-
-      showMessage(
-        loginMessage,
-        "You have signed out successfully.",
-        "success"
-      );
-
-    } catch (error) {
-
-      showMessage(loginMessage, error.message, "error");
-
-    }
-
   }
 
 });
+
+// ========================================
+// 9. COPYRIGHT YEAR
+// ========================================
+
+document.getElementById("copyrightYear").textContent =
+  new Date().getFullYear();
 
 </script>
 
