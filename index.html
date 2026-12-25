@@ -4,112 +4,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BESA | Membership Portal</title>
+<meta name="theme-color" content="#123d32">
+<title>BESA | Membership Management System</title>
 
 <style>
-:root {
-  --primary:#123d32;
-  --secondary:#d6ad55;
-  --light:#f5f7f5;
-  --dark:#18241f;
-  --white:#ffffff;
+:root{
+  --green:#123d32;
+  --green2:#205b47;
+  --gold:#d6ad55;
+  --light:#f4f7f4;
+  --white:#fff;
+  --dark:#192820;
+  --muted:#718078;
+  --border:#e4eae5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:Arial,sans-serif;
   background:var(--light);
   color:var(--dark);
+  line-height:1.6;
 }
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
 header{
-  background:var(--primary);
+  background:var(--green);
   color:white;
-  padding:16px 6%;
+  padding:15px 5%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   flex-wrap:wrap;
-  gap:15px;
+  gap:18px;
 }
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:13px}
 .logo{
-  width:48px;height:48px;border-radius:50%;
-  background:var(--secondary);color:var(--primary);
-  display:grid;place-items:center;font-weight:bold;
-  font-size:20px;
+  width:65px;height:65px;
+  border-radius:50%;
+  object-fit:contain;
+  background:var(--gold);
+  padding:4px;
 }
-.brand h2{font-size:20px}
-.brand small{color:#e5d7b4}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-button{
-  border:0;border-radius:7px;padding:11px 17px;
-  cursor:pointer;font-weight:bold;
+.brand h2{font-size:25px}
+.brand p{color:#e6d9b9;font-size:13px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav-btn{
+  color:white;background:transparent;
+  padding:10px 13px;border-radius:7px;
+  font-weight:bold;
 }
-.nav-btn{background:transparent;color:white}
 .nav-btn:hover{background:#ffffff20}
-.gold{background:var(--secondary);color:#172c23}
-.green{background:var(--primary);color:white}
-.red{background:#b83232;color:white}
-main{max-width:1100px;margin:30px auto;padding:0 16px}
+main{max-width:1150px;margin:35px auto;padding:0 17px}
+section{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important}
 .hero{
-  background:linear-gradient(120deg,#123d32,#23614b);
-  color:white;border-radius:16px;padding:55px 30px;
-  text-align:center;margin-bottom:25px;
+  background:linear-gradient(120deg,#123d32,#28634c);
+  color:white;padding:75px 25px;
+  border-radius:17px;text-align:center;
+  margin-bottom:25px;
 }
-.hero h1{font-size:34px;margin-bottom:15px}
-.hero p{line-height:1.7;max-width:650px;margin:auto}
-.hero button{margin-top:22px}
+.hero h1{font-size:38px;line-height:1.3;margin-bottom:15px}
+.hero p{max-width:700px;margin:auto;color:#e4eee8}
+.hero button{margin-top:25px}
 .card{
-  background:white;padding:25px;border-radius:13px;
-  box-shadow:0 3px 15px #0000000d;margin-bottom:22px;
+  background:white;padding:26px;
+  border-radius:14px;margin-bottom:22px;
+  box-shadow:0 4px 18px #00000008;
 }
-.card h2{color:var(--primary);margin-bottom:18px}
+.card h2{color:var(--green);margin-bottom:16px}
 .grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.feature{
+  background:#fff;padding:23px;border-radius:12px;
+  border-left:4px solid var(--gold);
+}
+.feature h3{color:var(--green);margin-bottom:7px}
+.muted{color:var(--muted);font-size:14px}
+.gold{background:var(--gold);color:var(--green)}
+.green{background:var(--green);color:white}
+.red{background:#b83232;color:white}
+.blue{background:#e8f0ff;color:#194c94}
+.btn{
+  padding:12px 18px;border-radius:7px;
+  font-weight:bold;display:inline-block;
+}
+.btn:hover{opacity:.88}
+.form-grid{
   display:grid;grid-template-columns:repeat(2,1fr);
   gap:15px;
 }
+.field{margin-bottom:14px}
+.field label{
+  display:block;font-size:13px;
+  font-weight:bold;color:#405249;
+}
 input,select{
-  width:100%;padding:13px;margin-top:7px;
-  border:1px solid #d6ddd8;border-radius:7px;
-  font-size:15px;background:white;
+  width:100%;padding:13px;
+  border:1px solid #d9e1db;
+  border-radius:7px;margin-top:6px;
+  background:white;outline:none;
 }
-label{font-size:13px;font-weight:bold;color:#394b42}
-.field{margin-bottom:15px}
+input:focus,select:focus{border-color:var(--green)}
 .full{grid-column:1/-1}
-.form-btn{width:100%;margin-top:8px}
-.hidden{display:none!important}
-.muted{color:#718078;font-size:14px;line-height:1.6}
-.status{
-  display:inline-block;padding:5px 9px;border-radius:20px;
-  background:#fff0cc;color:#805900;font-size:12px;
+.form-btn{width:100%;margin-top:10px}
+.message{
+  display:none;padding:12px;border-radius:7px;
+  margin-bottom:15px;font-size:14px;
 }
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:13px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
-th{background:#edf2ee;color:var(--primary)}
-.table-wrap{overflow-x:auto}
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin-bottom:20px;
-}
-.stat{background:#edf3ef;padding:18px;border-radius:10px}
-.stat h3{font-size:25px;color:var(--primary)}
-.stat p{font-size:12px;color:#64746b;margin-top:5px}
-.action{display:flex;gap:6px;flex-wrap:wrap}
-.action button{padding:7px 10px;font-size:12px}
-.message{padding:12px;border-radius:7px;margin-bottom:14px;display:none}
 .success{background:#e3f6e8;color:#17642e}
 .error{background:#ffe6e6;color:#a02020}
-footer{
-  text-align:center;background:var(--primary);
-  color:white;padding:25px;margin-top:50px;
+.status{
+  display:inline-block;padding:5px 11px;
+  border-radius:20px;font-size:12px;
+  font-weight:bold;background:#fff0cc;color:#805900;
 }
-footer span{color:var(--secondary)}
-@media(max-width:650px){
-  .grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .stats{grid-template-columns:1fr}
-  .hero h1{font-size:27px}
-  header{justify-content:center}
+.status.approved{background:#dff5e5;color:#17642e}
+.status.rejected{background:#ffe3e3;color:#a02020}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:13px;margin-bottom:22px;
+}
+.stat{
+  padding:20px;background:white;
+  border-radius:12px;box-shadow:0 3px 12px #00000008;
+}
+.stat h3{font-size:29px;color:var(--green)}
+.stat p{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{
+  text-align:left;padding:13px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+th{background:#edf3ef;color:var(--green)}
+.action{display:flex;gap:5px}
+.action button{padding:7px 9px;border-radius:5px;font-size:12px}
+.search{margin-bottom:15px}
+.profile-details p{margin:9px 0}
+.developer{
+  background:var(--green);color:white;
+  border-radius:14px;padding:30px;
+}
+.developer h2{color:var(--gold)}
+.dev-avatar{
+  width:65px;height:65px;border-radius:50%;
+  background:var(--gold);color:var(--green);
+  display:grid;place-items:center;
+  font-size:25px;font-weight:bold;margin-bottom:15px;
+}
+footer{
+  background:#0d2e25;color:white;
+  padding:35px 15px;text-align:center;margin-top:50px;
+}
+footer span{color:var(--gold)}
+footer p{font-size:13px;margin:6px}
+.small{font-size:12px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+@media(max-width:750px){
+  header{justify-content:center;text-align:center}
+  .brand{justify-content:center}
   nav{justify-content:center}
+  .hero{padding:48px 18px}
+  .hero h1{font-size:29px}
+  .grid,.form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .card{padding:19px}
+}
+@media(max-width:400px){
+  .stats{grid-template-columns:1fr}
+  .brand h2{font-size:21px}
 }
 </style>
 </head>
@@ -118,18 +187,22 @@ footer span{color:var(--secondary)}
 
 <header>
   <div class="brand">
-    <div class="logo">BESA</div>
+    <img src="besa-logo.png" class="logo"
+      alt="BESA Logo"
+      onerror="this.style.display='none'">
     <div>
       <h2>BESA</h2>
-      <small>Business and Economics Student Association</small>
+      <p>Business and Economics Student Association</p>
     </div>
   </div>
+
   <nav>
     <button class="nav-btn" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('about')">About</button>
     <button class="nav-btn" onclick="showPage('register')">Register</button>
     <button class="nav-btn" onclick="showPage('login')">Login</button>
     <button class="nav-btn hidden" id="dashboardNav"
-      onclick="showPage('dashboard')">Dashboard</button>
+      onclick="openDashboard()">Dashboard</button>
     <button class="nav-btn hidden" id="logoutBtn"
       onclick="logout()">Logout</button>
   </nav>
@@ -143,34 +216,95 @@ footer span{color:var(--secondary)}
     <h1>Welcome to BESA</h1>
     <p>
       Business and Economics Student Association.
-      Join our community, connect with fellow students,
-      develop your leadership skills and participate
+      Join our community, develop leadership skills,
+      connect with fellow students and participate
       in academic and professional activities.
     </p>
-    <button class="gold" onclick="showPage('register')">
+    <button class="btn gold" onclick="showPage('register')">
       Become a Member
     </button>
   </div>
 
   <div class="card">
-    <h2>About BESA</h2>
+    <h2>Welcome to Our Community</h2>
     <p class="muted">
-      BESA is a student association dedicated to bringing
-      Business and Economics students together through
-      academic development, collaboration, leadership
-      and professional networking.
+      BESA brings Business and Economics students together
+      to promote academic excellence, collaboration,
+      leadership and professional development.
     </p>
   </div>
 
   <div class="grid">
-    <div class="card">
-      <h2>Our Community</h2>
-      <p class="muted">Connect with students and build meaningful relationships.</p>
+    <div class="feature">
+      <h3>Our Community</h3>
+      <p class="muted">Connect with fellow students and build meaningful relationships.</p>
     </div>
-    <div class="card">
-      <h2>Our Opportunities</h2>
-      <p class="muted">Participate in academic programs and professional activities.</p>
+    <div class="feature">
+      <h3>Our Opportunities</h3>
+      <p class="muted">Participate in academic and professional activities.</p>
     </div>
+    <div class="feature">
+      <h3>Leadership</h3>
+      <p class="muted">Develop teamwork and leadership skills.</p>
+    </div>
+    <div class="feature">
+      <h3>Professional Growth</h3>
+      <p class="muted">Prepare for future professional opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+  <div class="card">
+    <h2>About BESA</h2>
+    <p class="muted">
+      BESA stands for Business and Economics Student Association.
+      It is a student association focused on bringing students
+      together through academic development, teamwork,
+      leadership and professional networking.
+    </p>
+    <hr>
+    <h2>Our Vision</h2>
+    <p class="muted">
+      To become a strong and recognized student association
+      that promotes excellence, innovation and leadership
+      among Business and Economics students.
+    </p>
+    <hr>
+    <h2>Our Mission</h2>
+    <p class="muted">
+      To empower students through academic collaboration,
+      professional development, leadership opportunities
+      and meaningful student engagement.
+    </p>
+    <hr>
+    <h2>Our Core Values</h2>
+    <ul class="muted" style="padding-left:22px">
+      <li>Academic Excellence</li>
+      <li>Integrity and Accountability</li>
+      <li>Teamwork and Collaboration</li>
+      <li>Leadership and Innovation</li>
+      <li>Unity and Professionalism</li>
+    </ul>
+  </div>
+
+  <div class="developer">
+    <div class="dev-avatar">BB</div>
+    <h2>About the Developer</h2>
+    <h3 style="margin-top:10px">Bonney Bedada</h3>
+    <p style="margin-top:12px;color:#e0ebe5">
+      Developer of the BESA Membership Management System.
+      This platform was developed to support digital membership
+      registration, member management and administrative
+      operations through a simple and accessible web system.
+    </p>
+    <p style="margin-top:15px;color:#e0d3ad">
+      Project: BESA Membership Management System
+    </p>
+    <p class="small" style="margin-top:7px;color:#d5e0da">
+      Technology: HTML, CSS, JavaScript and Firebase
+    </p>
   </div>
 </section>
 
@@ -178,10 +312,11 @@ footer span{color:var(--secondary)}
 <section id="register" class="hidden">
   <div class="card">
     <h2>Membership Registration</h2>
+    <p class="muted">Complete the form to apply for BESA membership.</p>
     <div id="registerMessage" class="message"></div>
 
     <form id="registerForm">
-      <div class="grid">
+      <div class="form-grid">
 
         <div class="field">
           <label>Full Name *</label>
@@ -242,12 +377,14 @@ footer span{color:var(--secondary)}
 
       </div>
 
-      <button type="submit" class="green form-btn" id="registerSubmit">
+      <button type="submit" class="btn green form-btn" id="registerSubmit">
         Submit Registration
       </button>
     </form>
+
     <p class="muted" style="margin-top:15px">
-      Already registered? <a href="#" onclick="showPage('login')">Login here</a>
+      Already registered?
+      <a href="#" onclick="showPage('login');return false">Login here</a>
     </p>
   </div>
 </section>
@@ -256,7 +393,9 @@ footer span{color:var(--secondary)}
 <section id="login" class="hidden">
   <div class="card" style="max-width:500px;margin:auto">
     <h2>Member Login</h2>
+    <p class="muted">Login to access your membership account.</p>
     <div id="loginMessage" class="message"></div>
+
     <form id="loginForm">
       <div class="field">
         <label>Email Address</label>
@@ -266,7 +405,9 @@ footer span{color:var(--secondary)}
         <label>Password</label>
         <input id="loginPassword" type="password" required>
       </div>
-      <button class="green form-btn" type="submit">Login</button>
+      <button type="submit" class="btn green form-btn" id="loginSubmit">
+        Login
+      </button>
     </form>
   </div>
 </section>
@@ -277,19 +418,30 @@ footer span{color:var(--secondary)}
     <h2>Member Dashboard</h2>
     <h3 id="memberName"></h3>
     <p class="muted" id="memberEmail"></p>
-    <br>
-    <p>Membership status: <span class="status" id="memberStatus"></span></p>
-    <br>
-    <div id="memberDetails" class="muted"></div>
+    <hr>
+    <p>Membership Status:
+      <span id="memberStatus" class="status">Pending</span>
+    </p>
+    <hr>
+    <div id="memberDetails" class="profile-details muted"></div>
+    <p class="muted" style="margin-top:20px">
+      Thank you for being part of BESA.
+    </p>
   </div>
 </section>
 
 <!-- ADMIN DASHBOARD -->
 <section id="dashboard" class="hidden">
+
   <div class="card">
     <h2>Administrator Dashboard</h2>
-    <p class="muted">Manage BESA membership applications.</p>
+    <p class="muted">Welcome to BESA Membership Administration.</p>
+    <p id="adminName" style="margin-top:10px;font-weight:bold"></p>
+    <button class="btn green" style="margin-top:15px"
+      onclick="loadMembers()">Refresh Data</button>
   </div>
+
+  <div id="adminMessage" class="message"></div>
 
   <div class="stats">
     <div class="stat">
@@ -298,19 +450,24 @@ footer span{color:var(--secondary)}
     </div>
     <div class="stat">
       <h3 id="pendingCount">0</h3>
-      <p>Pending Applications</p>
+      <p>Pending</p>
     </div>
     <div class="stat">
       <h3 id="approvedCount">0</h3>
-      <p>Approved Members</p>
+      <p>Approved</p>
+    </div>
+    <div class="stat">
+      <h3 id="rejectedCount">0</h3>
+      <p>Rejected</p>
     </div>
   </div>
 
   <div class="card">
     <h2>Registered Members</h2>
-    <input id="memberSearch" placeholder="Search by name, email or student ID"
+    <input class="search" id="memberSearch"
+      placeholder="Search by name, email or student ID"
       oninput="filterMembers()">
-    <br><br>
+
     <div class="table-wrap">
       <table>
         <thead>
@@ -324,7 +481,9 @@ footer span{color:var(--secondary)}
             <th>Actions</th>
           </tr>
         </thead>
-        <tbody id="membersTable"></tbody>
+        <tbody id="membersTable">
+          <tr><td colspan="7">Loading members...</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
@@ -334,13 +493,14 @@ footer span{color:var(--secondary)}
 
 <footer>
   <p><strong>BESA</strong> | Business and Economics Student Association</p>
-  <p style="margin-top:8px">Developed for BESA Membership Management</p>
-  <p style="margin-top:8px"><span>© 2026 BESA</span></p>
+  <p>Membership Management System</p>
+  <p>Developed by <span>Bonney Bedada</span></p>
+  <p>© 2026 BESA. All Rights Reserved.</p>
 </footer>
 
 <script type="module">
 
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -358,7 +518,8 @@ import {
   getDoc,
   collection,
   getDocs,
-  updateDoc
+  updateDoc,
+  deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -375,13 +536,36 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let currentMembers = [];
+let currentRole = null;
+let currentProfile = null;
+let loadingProfile = false;
 
 window.showPage = function(page){
-  document.querySelectorAll("main > section").forEach(s =>
-    s.classList.add("hidden")
-  );
+  if(page === "dashboard" && currentRole !== "admin"){
+    alert("Administrator access required.");
+    return;
+  }
+
+  if(page === "member" && !auth.currentUser){
+    showPage("login");
+    return;
+  }
+
+  document.querySelectorAll("main > section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+
   document.getElementById(page).classList.remove("hidden");
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.openDashboard = function(){
+  if(currentRole === "admin"){
+    showPage("dashboard");
+    loadMembers();
+  }else if(currentRole === "member"){
+    showPage("member");
+  }
 };
 
 function message(id,text,type){
@@ -392,10 +576,18 @@ function message(id,text,type){
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
+}
+
+function setStatus(element,value){
+  element.textContent=value || "pending";
+  element.className="status "+(value || "pending");
 }
 
 // REGISTRATION
@@ -409,9 +601,9 @@ document.getElementById("registerForm").addEventListener("submit",async e=>{
   const department=document.getElementById("department").value;
   const year=document.getElementById("year").value;
   const password=document.getElementById("regPassword").value;
-  const confirm=document.getElementById("confirmPassword").value;
+  const confirmPassword=document.getElementById("confirmPassword").value;
 
-  if(password!==confirm){
+  if(password !== confirmPassword){
     message("registerMessage","Passwords do not match.","error");
     return;
   }
@@ -424,7 +616,7 @@ document.getElementById("registerForm").addEventListener("submit",async e=>{
     const result=await createUserWithEmailAndPassword(auth,email,password);
     const user=result.user;
 
-    await setDoc(doc(db,"users",user.uid),{
+    await setDoc(doc(db,"members",user.uid),{
       uid:user.uid,
       fullName:name,
       email:email,
@@ -455,6 +647,11 @@ document.getElementById("registerForm").addEventListener("submit",async e=>{
 // LOGIN
 document.getElementById("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
+
+  const btn=document.getElementById("loginSubmit");
+  btn.disabled=true;
+  btn.textContent="Logging in...";
+
   try{
     await signInWithEmailAndPassword(
       auth,
@@ -463,6 +660,9 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
     );
   }catch(error){
     message("loginMessage",error.message,"error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Login";
   }
 });
 
@@ -472,6 +672,8 @@ onAuthStateChanged(auth,async user=>{
   const logoutBtn=document.getElementById("logoutBtn");
 
   if(!user){
+    currentRole=null;
+    currentProfile=null;
     dashboardNav.classList.add("hidden");
     logoutBtn.classList.add("hidden");
     showPage("home");
@@ -481,25 +683,42 @@ onAuthStateChanged(auth,async user=>{
   dashboardNav.classList.remove("hidden");
   logoutBtn.classList.remove("hidden");
 
-  try{
-    const snap=await getDoc(doc(db,"users",user.uid));
+  if(loadingProfile)return;
+  loadingProfile=true;
 
-    if(!snap.exists()){
-      await signOut(auth);
-      alert("User profile not found.");
-      return;
+  try{
+    let snap=null;
+
+    // Allow registration document creation to finish.
+    for(let attempt=0;attempt<5;attempt++){
+      snap=await getDoc(doc(db,"members",user.uid));
+      if(snap.exists())break;
+      await new Promise(resolve=>setTimeout(resolve,500));
+    }
+
+    if(!snap || !snap.exists()){
+      throw new Error("Member profile not found. Contact the administrator.");
     }
 
     const data=snap.data();
+    currentProfile=data;
+    currentRole=data.role;
 
     if(data.role==="admin"){
+      document.getElementById("adminName").textContent=
+        "Administrator: "+(data.fullName || data.email || user.email);
       showPage("dashboard");
       await loadMembers();
     }else{
       showPage("member");
-      document.getElementById("memberName").textContent=data.fullName;
-      document.getElementById("memberEmail").textContent=data.email;
-      document.getElementById("memberStatus").textContent=data.status;
+
+      document.getElementById("memberName").textContent=
+        data.fullName || "";
+      document.getElementById("memberEmail").textContent=
+        data.email || user.email || "";
+
+      setStatus(document.getElementById("memberStatus"),data.status);
+
       document.getElementById("memberDetails").innerHTML=`
         <p><b>Student ID:</b> ${escapeHTML(data.studentId)}</p>
         <p><b>Department:</b> ${escapeHTML(data.department)}</p>
@@ -507,43 +726,80 @@ onAuthStateChanged(auth,async user=>{
         <p><b>Phone:</b> ${escapeHTML(data.phone)}</p>
       `;
     }
+
   }catch(error){
-    alert("Unable to load your account: "+error.message);
+    alert("Account error: "+error.message);
+    if(user)await signOut(auth);
+  }finally{
+    loadingProfile=false;
   }
 });
 
 // LOAD ADMIN MEMBERS
-async function loadMembers(){
+window.loadMembers=async function(){
+  if(currentRole!=="admin"){
+    alert("Only administrators can access member records.");
+    return;
+  }
+
+  const tbody=document.getElementById("membersTable");
+  tbody.innerHTML="<tr><td colspan='7'>Loading...</td></tr>";
+
   try{
-    const snapshot=await getDocs(collection(db,"users"));
+    const snapshot=await getDocs(collection(db,"members"));
+
     currentMembers=snapshot.docs
-      .map(d=>d.data())
-      .filter(d=>d.role==="member");
+      .map(d=>({...d.data(),uid:d.id}))
+      .filter(m=>m.role==="member");
 
     document.getElementById("totalCount").textContent=currentMembers.length;
+
     document.getElementById("pendingCount").textContent=
       currentMembers.filter(m=>m.status==="pending").length;
+
     document.getElementById("approvedCount").textContent=
       currentMembers.filter(m=>m.status==="approved").length;
 
-    renderMembers(currentMembers);
-  }catch(error){
-    alert("Could not load members: "+error.message);
-  }
-}
+    document.getElementById("rejectedCount").textContent=
+      currentMembers.filter(m=>m.status==="rejected").length;
 
+    filterMembers();
+
+  }catch(error){
+    tbody.innerHTML="<tr><td colspan='7'>Unable to load members.</td></tr>";
+    message("adminMessage",error.message,"error");
+  }
+};
+
+// RENDER MEMBERS
 function renderMembers(members){
   const tbody=document.getElementById("membersTable");
   tbody.innerHTML="";
 
+  if(members.length===0){
+    tbody.innerHTML="<tr><td colspan='7'>No members found.</td></tr>";
+    return;
+  }
+
   members.forEach(m=>{
     const tr=document.createElement("tr");
+
     const values=[
-      m.fullName,m.email,m.studentId,m.department,m.year,m.status
+      m.fullName,m.email,m.studentId,
+      m.department,m.year,m.status
     ];
-    values.forEach(value=>{
+
+    values.forEach((value,index)=>{
       const td=document.createElement("td");
-      td.textContent=value || "";
+
+      if(index===5){
+        const badge=document.createElement("span");
+        setStatus(badge,value);
+        td.appendChild(badge);
+      }else{
+        td.textContent=value || "";
+      }
+
       tr.appendChild(td);
     });
 
@@ -560,38 +816,77 @@ function renderMembers(members){
     reject.textContent="Reject";
     reject.onclick=()=>changeStatus(m.uid,"rejected");
 
-    actions.append(approve,reject);
+    const remove=document.createElement("button");
+    remove.className="blue";
+    remove.textContent="Delete";
+    remove.onclick=()=>deleteMember(m.uid,m.fullName);
+
+    actions.append(approve,reject,remove);
     tr.appendChild(actions);
     tbody.appendChild(tr);
   });
 }
 
-// APPROVE / REJECT
-async function changeStatus(uid,status){
-  if(!confirm("Change membership status to "+status+"?")) return;
-
-  try{
-    await updateDoc(doc(db,"users",uid),{status:status});
-    await loadMembers();
-    alert("Membership status updated.");
-  }catch(error){
-    alert("Update failed: "+error.message);
-  }
-}
-
+// SEARCH
 window.filterMembers=function(){
   const q=document.getElementById("memberSearch").value.toLowerCase();
 
   const filtered=currentMembers.filter(m=>
-    [m.fullName,m.email,m.studentId,m.department]
-      .some(v=>String(v||"").toLowerCase().includes(q))
+    [m.fullName,m.email,m.studentId,m.department,m.year]
+    .some(value=>String(value||"").toLowerCase().includes(q))
   );
 
   renderMembers(filtered);
 };
 
+// APPROVE / REJECT
+async function changeStatus(uid,status){
+  if(currentRole!=="admin")return;
+
+  if(!confirm("Change membership status to "+status+"?"))return;
+
+  try{
+    await updateDoc(doc(db,"members",uid),{
+      status:status
+    });
+
+    message("adminMessage","Membership status updated successfully.","success");
+    await loadMembers();
+
+  }catch(error){
+    message("adminMessage","Update failed: "+error.message,"error");
+  }
+}
+
+// DELETE MEMBER PROFILE
+async function deleteMember(uid,name){
+  if(currentRole!=="admin")return;
+
+  const confirmed=confirm(
+    "Delete the Firestore profile of "+name+"? This cannot be undone. The Authentication account will NOT be deleted."
+  );
+
+  if(!confirmed)return;
+
+  try{
+    await deleteDoc(doc(db,"members",uid));
+    message("adminMessage","Member profile deleted.","success");
+    await loadMembers();
+  }catch(error){
+    message("adminMessage","Delete failed: "+error.message,"error");
+  }
+}
+
+// LOGOUT
 window.logout=async function(){
-  await signOut(auth);
+  try{
+    await signOut(auth);
+    currentRole=null;
+    currentProfile=null;
+    showPage("home");
+  }catch(error){
+    alert(error.message);
+  }
 };
 
 </script>
