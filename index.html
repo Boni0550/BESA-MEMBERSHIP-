@@ -9,14 +9,14 @@
 
 <style>
 :root{
-  --green:#123d32;
-  --green2:#205b47;
-  --gold:#d6ad55;
-  --light:#f4f7f4;
+  --green:#1a5fb4;
+  --green2:#1763cf;
+  --gold:#f4b400;
+  --light:#ffffff;
   --white:#fff;
-  --dark:#192820;
-  --muted:#718078;
-  --border:#e4eae5;
+  --dark:#20272e;
+  --muted:#6b7680;
+  --border:#d7dde2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -28,50 +28,53 @@ body{
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
 header{
-  background:var(--green);
-  color:white;
-  padding:15px 5%;
+  background:var(--white);
+  color:var(--dark);
+  padding:14px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
   gap:18px;
+  border-bottom:1px solid var(--border);
 }
 .brand{display:flex;align-items:center;gap:13px}
 .logo{
-  width:65px;height:65px;
+  width:55px;height:55px;
   border-radius:50%;
   object-fit:contain;
-  background:var(--gold);
+  background:#eef3fa;
   padding:4px;
 }
-.brand h2{font-size:25px}
-.brand p{color:#e6d9b9;font-size:13px}
-nav{display:flex;gap:7px;flex-wrap:wrap}
+.brand h2{font-size:22px;color:var(--green)}
+.brand p{color:var(--muted);font-size:12px}
+nav{display:flex;gap:2px;flex-wrap:wrap;border-top:1px solid var(--border);
+  width:100%;margin-top:10px;padding-top:4px}
 .nav-btn{
-  color:white;background:transparent;
-  padding:10px 13px;border-radius:7px;
-  font-weight:bold;
+  color:var(--muted);background:transparent;
+  padding:9px 13px;border-radius:0;
+  font-weight:bold;font-size:13px;
+  border-bottom:2px solid transparent;
 }
-.nav-btn:hover{background:#ffffff20}
+.nav-btn:hover{color:var(--green);border-bottom-color:var(--green)}
 main{max-width:1150px;margin:35px auto;padding:0 17px}
 section{animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}
 to{opacity:1;transform:translateY(0)}}
 .hidden{display:none!important}
 .hero{
-  background:linear-gradient(120deg,#123d32,#28634c);
-  color:white;padding:75px 25px;
-  border-radius:17px;text-align:center;
-  margin-bottom:25px;
+  background:#f3f7fd;
+  color:var(--dark);padding:60px 25px;
+  border-radius:4px;text-align:center;
+  margin-bottom:25px;border:1px solid var(--border);
 }
-.hero h1{font-size:38px;line-height:1.3;margin-bottom:15px}
-.hero p{max-width:700px;margin:auto;color:#e4eee8}
+.hero h1{font-size:34px;line-height:1.3;margin-bottom:15px;color:var(--green)}
+.hero p{max-width:700px;margin:auto;color:var(--muted)}
 .hero button{margin-top:25px}
 .card{
   background:white;padding:26px;
-  border-radius:14px;margin-bottom:22px;
-  box-shadow:0 4px 18px #00000008;
+  border-radius:4px;margin-bottom:22px;
+  border:1px solid var(--border);
 }
 .card h2{color:var(--green);margin-bottom:16px}
 .grid{
@@ -79,17 +82,17 @@ to{opacity:1;transform:translateY(0)}}
   gap:16px;
 }
 .feature{
-  background:#fff;padding:23px;border-radius:12px;
-  border-left:4px solid var(--gold);
+  background:#fff;padding:23px;border-radius:4px;
+  border:1px solid var(--border);border-left:4px solid var(--green);
 }
 .feature h3{color:var(--green);margin-bottom:7px}
 .muted{color:var(--muted);font-size:14px}
-.gold{background:var(--gold);color:var(--green)}
+.gold{background:var(--gold);color:#20272e}
 .green{background:var(--green);color:white}
-.red{background:#b83232;color:white}
+.red{background:#c62828;color:white}
 .blue{background:#e8f0ff;color:#194c94}
 .btn{
-  padding:12px 18px;border-radius:7px;
+  padding:12px 18px;border-radius:4px;
   font-weight:bold;display:inline-block;
 }
 .btn:hover{opacity:.88}
@@ -100,12 +103,12 @@ to{opacity:1;transform:translateY(0)}}
 .field{margin-bottom:14px}
 .field label{
   display:block;font-size:13px;
-  font-weight:bold;color:#405249;
+  font-weight:bold;color:#40474d;
 }
 input,select{
-  width:100%;padding:13px;
-  border:1px solid #d9e1db;
-  border-radius:7px;margin-top:6px;
+  width:100%;padding:12px;
+  border:1px solid #c7cdd3;
+  border-radius:3px;margin-top:6px;
   background:white;outline:none;
 }
 input:focus,select:focus{border-color:var(--green)}
@@ -119,7 +122,7 @@ input:focus,select:focus{border-color:var(--green)}
 .error{background:#ffe6e6;color:#a02020}
 .status{
   display:inline-block;padding:5px 11px;
-  border-radius:20px;font-size:12px;
+  border-radius:3px;font-size:12px;
   font-weight:bold;background:#fff0cc;color:#805900;
 }
 .status.approved{background:#dff5e5;color:#17642e}
@@ -148,7 +151,7 @@ th{background:#edf3ef;color:var(--green)}
 .profile-details p{margin:9px 0}
 .developer{
   background:var(--green);color:white;
-  border-radius:14px;padding:30px;
+  border-radius:4px;padding:30px;
 }
 .developer h2{color:var(--gold)}
 .dev-avatar{
@@ -158,7 +161,7 @@ th{background:#edf3ef;color:var(--green)}
   font-size:25px;font-weight:bold;margin-bottom:15px;
 }
 footer{
-  background:#0d2e25;color:white;
+  background:#13243a;color:white;
   padding:35px 15px;text-align:center;margin-top:50px;
 }
 footer span{color:var(--gold)}
@@ -391,24 +394,30 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 
 <!-- LOGIN -->
 <section id="login" class="hidden">
-  <div class="card" style="max-width:500px;margin:auto">
-    <h2>Member Login</h2>
-    <p class="muted">Login to access your membership account.</p>
+  <div class="card" style="max-width:440px;margin:40px auto;text-align:center">
+    <img src="besa-logo.png" class="logo" style="margin:0 auto 10px"
+      alt="BESA Logo" onerror="this.style.display='none'">
+    <h2 style="margin-bottom:2px">BESA Member Portal</h2>
+    <p class="muted" style="margin-bottom:18px">Sign in to access your membership account</p>
     <div id="loginMessage" class="message"></div>
 
-    <form id="loginForm">
+    <form id="loginForm" style="text-align:left">
       <div class="field">
-        <label>Email Address</label>
-        <input id="loginEmail" type="email" required>
+        <input id="loginEmail" type="email" required placeholder="Enter your email address">
       </div>
       <div class="field">
-        <label>Password</label>
-        <input id="loginPassword" type="password" required>
+        <input id="loginPassword" type="password" required placeholder="Password">
       </div>
       <button type="submit" class="btn green form-btn" id="loginSubmit">
-        Login
+        Log in
       </button>
     </form>
+
+    <hr>
+    <p class="muted" style="font-size:13px">
+      Not a member yet?
+      <a href="#" onclick="showPage('register');return false">Register here</a>
+    </p>
   </div>
 </section>
 
